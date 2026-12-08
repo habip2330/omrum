@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ömrüm</title>
+<script data-goatcounter="https://habip.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,300..500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0e1424;
+    --dawn: #2a3352;
+    --glow: #f0b98e;
+    --ink: #ece6dc;
+    --muted: #a9aec0;
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--night); }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Literata", Georgia, serif;
+    font-size: clamp(1.06rem, 0.98rem + 0.4vw, 1.22rem);
+    line-height: 1.75;
+    font-weight: 350;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Gökyüzü: okudukça gece sabaha döner. */
+  .sky, .sky::after { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+  .sky { background: linear-gradient(to bottom, var(--night), #141b30); }
+  .sky::after {
+    content: "";
+    background:
+      radial-gradient(120% 55% at 50% 112%, rgba(240,185,142,.55) 0%, rgba(240,185,142,.18) 38%, transparent 70%),
+      linear-gradient(to bottom, #1a2240, var(--dawn));
+    opacity: var(--morning, 0);
+  }
+
+  main { max-width: 34rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Açılış */
+  .opening {
+    min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 4rem 0;
+  }
+  h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(3.4rem, 2rem + 8vw, 6.5rem);
+    font-weight: 300; line-height: 1; letter-spacing: -0.02em;
+    overflow: hidden; padding-bottom: .12em;
+  }
+  h1 span { display: inline-block; }
+  .opening p { margin: 0 0 2.5rem; color: var(--muted); max-width: 26rem; }
+  .start {
+    align-self: flex-start;
+    font: inherit; font-weight: 450;
+    color: var(--night); background: var(--glow);
+    border: 0; border-radius: 999px;
+    padding: .8em 1.6em; cursor: pointer;
+    transition: transform 140ms ease-out;
+  }
+  .start:active { transform: scale(.97); }
+  .quiet {
+    margin-top: 1rem; align-self: flex-start;
+    font: inherit; font-size: .9em; color: var(--muted);
+    background: none; border: 0; padding: .3em 0; cursor: pointer;
+    text-decoration: underline; text-underline-offset: .25em;
+  }
+  :focus-visible { outline: 2px solid var(--glow); outline-offset: 4px; }
+
+  /* Mektup */
+  .letter p { margin: 0 0 1.6em; }
+  .letter h2 { margin: 4.5rem 0 1.2rem; font-size: 1em; font-weight: 500; color: var(--muted); }
+  .fill { color: var(--glow); border-bottom: 1px dashed var(--glow); }
+
+  /* Fotoğraflar: farklı genişlik ve hizada, metnin arasında. */
+  figure { margin: 3.5rem 0; }
+  .frame {
+    position: relative; overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(160deg, #2b3557, #1a2138);
+    border-radius: 3px;
+  }
+  .frame::before { /* foto yokken yer tutucu */
+    content: attr(data-label);
+    position: absolute; inset: 0; display: grid; place-items: center;
+    color: var(--muted); font-style: italic; font-size: .9em;
+  }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  figcaption { margin-top: .7rem; font-size: .85em; font-style: italic; color: var(--muted); }
+  .wide { margin-left: -1.5rem; margin-right: -1.5rem; }
+  .wide .frame { aspect-ratio: 3 / 2; border-radius: 0; }
+  .wide figcaption { padding: 0 1.5rem; }
+  .left { width: 78%; }
+  .right { width: 70%; margin-left: auto; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .pair .frame:last-child { margin-top: 2.5rem; }
+  @media (min-width: 760px) {
+    .wide { margin-left: -8rem; margin-right: -8rem; }
+    .left { margin-left: -4rem; }
+    .right { margin-right: -4rem; }
+  }
+
+  /* Kapanış */
+  .closing {
+    min-height: 90svh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 0 8rem;
+  }
+  .gap {
+    display: flex; align-items: baseline; gap: .4em;
+    margin: 0 0 1.5rem;
+    font-size: clamp(3rem, 2rem + 6vw, 5rem);
+    font-weight: 300; line-height: 1; color: var(--glow);
+  }
+  .gap small { font-size: .3em; color: var(--muted); font-style: italic; }
+  .closing p { margin: 0 0 1.6em; }
+  .sign { margin-top: 2.5rem; font-style: italic; font-size: 1.25em; }
+
+  /* Yapboz: 10 x 5 = 50 parça, yatay foto */
+  .puzzle { margin: 3rem 0 1rem; }
+  .puzzle h2 { margin: 0 0 .3rem; font-size: 1em; font-weight: 500; }
+  .hint { color: var(--muted); font-size: .9em; }
+  .board {
+    display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px;
+    aspect-ratio: 16 / 9; margin: 1.2rem -1.5rem 0;
+  }
+  .board.solved { gap: 0; }
+  .tile {
+    border: 0; padding: 0; cursor: pointer;
+    background-color: #2b3557;
+    background-size: 1000% 500%;
+    color: var(--muted); font: inherit; font-size: .75em;
+    transition: transform 140ms ease-out, opacity 140ms ease-out;
+  }
+  .tile[aria-pressed="true"] { outline: 2px solid var(--glow); outline-offset: -2px; transform: scale(.94); }
+  .board.solved .tile { cursor: default; }
+  .done { min-height: 1.75em; margin-top: 1rem; color: var(--glow); font-style: italic; }
+  .puzzle .quiet { margin-top: 0; }
+
+  /* Şarkı düğmesi */
+  .music {
+    position: fixed; right: 1rem; bottom: 1rem; z-index: 2;
+    font: inherit; font-size: .85em; color: var(--ink);
+    background: rgba(14,20,36,.7); backdrop-filter: blur(8px);
+    border: 1px solid rgba(236,230,220,.2); border-radius: 999px;
+    padding: .5em 1.1em; cursor: pointer;
+  }
+  .music[hidden] { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    h1 span { animation: rise 650ms var(--ease) both; }
+    .opening p, .opening button { animation: appear 650ms var(--ease) 180ms both; }
+    .start { animation-delay: 260ms !important; }
+    /* Foto, görünce kenardan açılır; bir kez. */
+    .js figure .frame { clip-path: inset(0 0 100% 0); transition: clip-path 900ms var(--ease); }
+    .js figure .frame img { transform: scale(1.08); transition: transform 1400ms var(--ease); }
+    .js figure.seen .frame { clip-path: inset(0 0 0 0); }
+    .js figure.seen .frame img { transform: none; }
+    .js figure figcaption { opacity: 0; transition: opacity 500ms ease-out 500ms; }
+    .js figure.seen figcaption { opacity: 1; }
+  }
+  @keyframes rise { from { transform: translateY(105%); } }
+  @keyframes appear { from { opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<!-- Şarkı: dosyayı bu klasöre sarki.mp3 adıyla koy. -->
+<audio id="song" src="sarki.mp3" loop preload="auto"></audio>
+
+<main>
+  <header class="opening">
+    <h1><span>Ömrüm,</span></h1>
+    <p>Bunu yazmadan önce çok düşündüm. Cevap vermek zorunda değilsin. Sadece bir kez, düzgün bir şekilde söylemem gerekenleri söylemek istiyorum.</p>
+    <button class="start" id="start" type="button">Şarkıyla oku</button>
+    <button class="quiet" id="quiet" type="button">Sessiz oku</button>
+  </header>
+
+  <article class="letter" id="letter">
+    <!-- Fotoğraflar: foto/ içindeki dosyalar. Alt yazıları istersen değiştir ya da sil. -->
+    <figure class="wide">
+      <div class="frame" data-label="Fotoğraf 1"><img src="foto/01.jpg" alt=""></div>
+    </figure>
+
+    <p>Birlikte geçirdiğimiz bu 8 ayda bana çok sabrettin, defalarca affettin. Ben de o sabrı hak etmediğim kadar çok kullandım.</p>
+
+    <figure class="right">
+      <div class="frame" data-label="Fotoğraf 2"><img src="foto/07.jpg" alt=""></div>
+    </figure>
+
+    <p>Sürekli uyuyakaldım. Bunu hep küçük bir şey gibi geçiştirdim ama değildi. Her seferinde seni bekletiyordum, planlarını bozuyordum, seni yalnız bırakıyordum. Senin için bunun “ona güvenemem” demek olduğunu şimdi çok net görüyorum. Seni ne kadar yorduğumu bu kadar geç anlamamalıydım.</p>
+
+    <p>Bir de o kıza kira için para göndermem. Bunu açıklamaya ya da kendimi haklı çıkarmaya çalışmayacağım. Bunun sende güveni kırdığını ve aramızdaki kopukluğun oradan başladığını biliyorum. Hissettiğin şey haksız değildi. Seni o duruma soktuğum için gerçekten özür dilerim.</p>
+
+    <figure class="pair-wrap">
+      <div class="pair">
+        <div class="frame" data-label="Fotoğraf 3"><img src="foto/02.jpg" alt=""></div>
+        <div class="frame" data-label="Fotoğraf 4"><img src="foto/03.jpg" alt=""></div>
+      </div>
+    </figure>
+
+    <h2>Yeniden</h2>
+    <p>Aramızda zamanla duvarlar örüldü. Çoğunu ben ördüm, biliyorum. Ama o duvarların arkasında hâlâ birbirini seven iki insan olduğuna inanıyorum.</p>
+    <p>O duvarları yıkıp yeniden başlamak istiyorum. Geçmişi yok sayarak değil, ondan ders alarak. Bu sefer en baştan, güvenin üzerine kurarak.</p>
+    <p>Bu süreci birlikte atlatabileceğimize inanıyorum. Senin için her şeyi yaparım.</p>
+
+    <figure class="left">
+      <div class="frame" data-label="Fotoğraf 5"><img src="foto/08.jpg" alt=""></div>
+    </figure>
+
+    <p>Biz birbirimizi kaybetmeyi hak etmiyoruz.</p>
+    <p>Belki yeniden incinmekten, yeniden hayal kırıklığına uğramaktan korkuyorsun. Bu korkuyu sana ben yaşattım, biliyorum. Ama birbirimize bu kadar iyi gelirken birbirimizden uzak durmamızı istemiyorum.</p>
+    <p>Seni kaybetmek değil, seninle iyileşmek istiyorum. Hatalarımı görerek, seni anlayarak, ikimiz için daha güzel bir yere varmak istiyorum.</p>
+    <p>Ben adımımı attım. Senden tek istediğim, kalbinin sesini dinlemen. Kalbinin bir yerinde hâlâ bana ait bir şey varsa, vazgeçmeyelim birbirimizden.</p>
+    <p>Gel, birbirimize bir şans daha verelim. Barışalım.</p>
+
+    <p>Sana olan hislerim geçici değil. Seninle bir ömür geçirmek istiyorum. Ama bunun senin kararın olduğunu biliyorum ve buna saygı duyuyorum. Seni rahatsız etmeyeceğim. Bir gün konuşmak istersen buradayım.</p>
+
+    <figure class="wide">
+      <div class="frame" data-label="Fotoğraf 6"><img src="foto/04.jpg" alt=""></div>
+    </figure>
+  </article>
+
+  <footer class="closing">
+    <p class="gap" aria-hidden="true">4 <small>puan</small></p>
+    <p>Ehliyet sınavında beni 4 puanla geçtiğin günü düşünüyorum da… Galiba hep benden birkaç adım öndeydin.</p>
+    <p>Bu sefer arkandan gelmek değil, yanında yürüyebilecek biri olmak istiyorum.</p>
+
+    <!-- Yapboz fotoğrafı: foto/yapboz.jpg (yatay, 16:9). -->
+    <section class="puzzle" aria-labelledby="puzzle-title">
+      <h2 id="puzzle-title">Dağılan parçaları birleştir</h2>
+      <p class="hint">Yer değiştirmek için iki parçaya sırayla dokun.</p>
+      <div class="board" id="board" role="group" aria-label="50 parçalı yapboz"></div>
+      <p class="done" id="done" role="status"></p>
+      <button class="quiet" id="solve" type="button">Bitmiş halini göster</button>
+    </section>
+
+    <p class="sign">Habip</p>
+  </footer>
+</main>
+
+<button class="music" id="music" type="button" hidden>Şarkıyı durdur</button>
+
+<script>
+  document.documentElement.classList.add('js');
+  const root = document.documentElement;
+  const song = document.getElementById('song');
+  const music = document.getElementById('music');
+  const letter = document.getElementById('letter');
+
+  // Foto dosyası yoksa yer tutucu görünsün.
+  document.querySelectorAll('.frame img').forEach(img => {
+    img.addEventListener('error', () => img.remove());
+  });
+
+  // Okudukça sabah aydınlanır.
+  let ticking = false;
+  function sky() {
+    const max = root.scrollHeight - innerHeight;
+    root.style.setProperty('--morning', max > 0 ? Math.min(1, scrollY / max).toFixed(3) : 1);
+    ticking = false;
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sky); } }, { passive: true });
+  addEventListener('resize', sky);
+  sky();
+
+  // Fotolar görününce bir kez açılır.
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); }
+  }), { threshold: 0.25 });
+  document.querySelectorAll('figure').forEach(f => io.observe(f));
+
+  function begin() {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    letter.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  document.getElementById('start').addEventListener('click', () => {
+    window.goatcounter?.count?.({ path: 'sarkiyla-oku', title: 'Şarkıyla oku', event: true });
+    song.volume = 0;
+    song.play().then(() => {
+      music.hidden = false;
+      const fade = setInterval(() => { // yumuşak giriş
+        song.volume = Math.min(1, song.volume + 0.05);
+        if (song.volume >= 1) clearInterval(fade);
+      }, 120);
+    }).catch(() => {}); // dosya yoksa sessiz devam
+    begin();
+  });
+  document.getElementById('quiet').addEventListener('click', () => {
+    window.goatcounter?.count?.({ path: 'sessiz-oku', title: 'Sessiz oku', event: true });
+    begin();
+  });
+
+  // Yapboz
+  (() => {
+    const COLS = 10, ROWS = 5, N = COLS * ROWS;
+    const board = document.getElementById('board');
+    const done = document.getElementById('done');
+    const solveBtn = document.getElementById('solve');
+    let order = [...Array(N).keys()];
+    let picked = null, finished = false, hasImage = true;
+
+    // Fotoğraf yoksa parçalar numaralı görünür, yine çözülebilir.
+    const probe = new Image();
+    probe.onerror = () => { hasImage = false; render(); };
+    probe.src = 'foto/yapboz.jpg';
+
+    function shuffle() {
+      do {
+        for (let i = N - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+      } while (order.every((p, i) => p === i));
+    }
+
+    function render() {
+      board.replaceChildren(...order.map((p, slot) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tile';
+        b.dataset.slot = slot;
+        b.setAttribute('aria-pressed', picked === slot);
+        b.setAttribute('aria-label', `Parça ${p + 1}, yer ${slot + 1}`);
+        if (hasImage) {
+          b.style.backgroundImage = 'url(foto/yapboz.jpg)';
+          b.style.backgroundPosition = `${(p % COLS) / (COLS - 1) * 100}% ${Math.floor(p / COLS) / (ROWS - 1) * 100}%`;
+        } else {
+          b.textContent = p + 1;
+        }
+        b.disabled = finished;
+        return b;
+      }));
+    }
+
+    function finish(byHand) {
+      finished = true; picked = null;
+      board.classList.add('solved');
+      done.textContent = 'Parçalar yeniden bir araya geldi. Biz de gelebiliriz.';
+      solveBtn.hidden = true;
+      render();
+      window.goatcounter?.count?.({ path: byHand ? 'yapboz-bitti' : 'yapboz-gosterildi', title: 'Yapboz', event: true });
+    }
+
+    board.addEventListener('click', e => {
+      const t = e.target.closest('.tile');
+      if (!t || finished) return;
+      const slot = +t.dataset.slot;
+      if (picked === null) picked = slot;
+      else if (picked === slot) picked = null;
+      else {
+        [order[picked], order[slot]] = [order[slot], order[picked]];
+        picked = null;
+      }
+      render();
+      board.querySelector(`[data-slot="${slot}"]`)?.focus();
+      if (order.every((p, i) => p === i)) finish(true);
+    });
+
+    solveBtn.addEventListener('click', () => { order.sort((a, b) => a - b); finish(false); });
+
+    shuffle();
+    render();
+  })();
+
+  music.addEventListener('click', () => {
+    if (song.paused) { song.play(); music.textContent = 'Şarkıyı durdur'; }
+    else { song.pause(); music.textContent = 'Şarkıyı aç'; }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+*
+!.gitignore
+!index.html
+!foto/
+foto/*
+!foto/01.jpg
+!foto/02.jpg
+!foto/03.jpg
+!foto/04.jpg
+!foto/07.jpg
+!foto/08.jpg
+!foto/yapboz.jpg
