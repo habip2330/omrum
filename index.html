@@ -117,19 +117,19 @@
   .closing p { margin: 0 0 1.6em; }
   .sign { margin-top: 2.5rem; font-style: italic; font-size: 1.25em; }
 
-  /* Yapboz: 10 x 5 = 50 parça, yatay foto */
+  /* Yapboz: 5 x 4 = 20 parça, yatay foto */
   .puzzle { margin: 3rem 0 1rem; }
   .puzzle h2 { margin: 0 0 .3rem; font-size: 1em; font-weight: 500; }
   .hint { color: var(--muted); font-size: .9em; }
   .board {
-    display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
     aspect-ratio: 16 / 9; margin: 1.2rem -1.5rem 0;
   }
   .board.solved { gap: 0; }
   .tile {
     border: 0; padding: 0; cursor: pointer;
     background-color: #2b3557;
-    background-size: 1000% 500%;
+    background-size: 500% 400%;
     color: var(--muted); font: inherit; font-size: .75em;
     transition: transform 140ms ease-out, opacity 140ms ease-out;
   }
@@ -228,7 +228,7 @@
     <section class="puzzle" aria-labelledby="puzzle-title">
       <h2 id="puzzle-title">Dağılan parçaları birleştir</h2>
       <p class="hint">Yer değiştirmek için iki parçaya sırayla dokun.</p>
-      <div class="board" id="board" role="group" aria-label="50 parçalı yapboz"></div>
+      <div class="board" id="board" role="group" aria-label="20 parçalı yapboz"></div>
       <p class="done" id="done" role="status"></p>
       <button class="quiet" id="solve" type="button">Bitmiş halini göster</button>
     </section>
@@ -292,7 +292,7 @@
 
   // Yapboz
   (() => {
-    const COLS = 10, ROWS = 5, N = COLS * ROWS;
+    const COLS = 5, ROWS = 4, N = COLS * ROWS;
     const board = document.getElementById('board');
     const done = document.getElementById('done');
     const solveBtn = document.getElementById('solve');
